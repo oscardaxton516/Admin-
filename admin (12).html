@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+
+:root{--a:#1e40af;--bg:#f4f6fa;--c:#fff;--l:#dde2ec;--t:#101a33;--m:#5b6785}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:72px}
+h1,h2,h3,.sn{font-family:Georgia,'Times New Roman',serif}
+.h{display:none!important}.mut{color:var(--m);font-size:12.5px}
+.pg{min-height:100vh}.wrap{max-width:520px;margin:0 auto;padding:18px}
+.lg{width:40px;height:40px;border-radius:10px;background:var(--a);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 18px Georgia,serif;overflow:hidden;flex-shrink:0}
+.lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+.brand{display:flex;align-items:center;gap:10px}.sn{font-size:16px;font-weight:700;line-height:1.15}
+.hero{padding:34px 0 22px}.hero h1{font-size:30px;line-height:1.15;margin:18px 0 10px}
+.hero p{color:var(--m);margin-bottom:20px}
+.btn{width:100%;background:var(--a);color:#fff;border:0;border-radius:10px;padding:13px;font:600 14px inherit;cursor:pointer;margin-bottom:10px}
+.btn.gh{background:none;color:var(--t);border:1px solid var(--l)}.btn.sm{width:auto;padding:7px 14px;margin:0;font-size:12.5px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:14px;margin-bottom:10px}
+.card h3{font-size:16px;margin:4px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row2{display:flex;gap:8px;margin-top:10px}
+.tag{display:inline-block;font-size:11px;font-weight:600;background:#e8edfb;color:var(--a);padding:2px 9px;border-radius:20px}
+.ok{color:#15803d;font-weight:700;font-size:13px}.red{color:#b91c1c}
+.lk{background:none;border:0;font:600 12px inherit;cursor:pointer;margin-top:8px;padding:0}
+label{display:block;font-size:12px;color:var(--m);margin:12px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--l);border-radius:9px;padding:11px;font:inherit;background:#fff;color:var(--t)}
+textarea{min-height:90px}
+.tabs{display:flex;gap:6px;background:#e8ebf3;padding:4px;border-radius:10px;margin:14px 0}
+.tabs button{flex:1;border:0;background:none;padding:9px 4px;border-radius:8px;font:600 12.5px inherit;color:var(--m);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--a)}
+.err{background:#fde8e8;color:#9b1c1c;border-radius:8px;padding:9px 11px;font-size:12.5px;margin-top:12px}
+header{position:sticky;top:0;z-index:5;background:var(--c);border-bottom:1px solid var(--l);padding:11px 18px;display:flex;justify-content:space-between;align-items:center}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--c);border-top:1px solid var(--l);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;border:0;background:none;padding:8px 0;font:600 11.5px inherit;color:var(--m);cursor:pointer}
+nav button.on{color:var(--a)}
+.sec{margin:18px 0 8px;font-size:18px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat div{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px}.stat b{display:block;font:700 22px Georgia,serif}
+body{padding-bottom:0}#admin .wrap{max-width:900px}
+/* ===== digital theme ===== */
+:root{--a:#6366f1;--bg:#0a0f1e;--c:rgba(255,255,255,.055);--l:rgba(255,255,255,.12);--t:#eef1ff;--m:#97a3c7;--g:linear-gradient(135deg,#6366f1,#22d3ee)}
+body{background:radial-gradient(900px 520px at 90% -8%,#4338ca55,transparent),radial-gradient(700px 500px at -10% 35%,#0e749050,transparent),var(--bg);background-attachment:fixed;color:var(--t)}
+h1,h2,h3,.sn,.d{font-family:Sora,'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em}
+.lg{background:var(--g);box-shadow:0 0 24px #6366f166}.lg img{background:transparent}
+.btn{background:var(--g);box-shadow:0 10px 26px -10px #6366f1;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn:active{transform:scale(.98)}
+.btn.gh{background:rgba(255,255,255,.06);color:var(--t);border:1px solid var(--l);box-shadow:none}
+.card{background:var(--c);border:1px solid var(--l);border-radius:18px;backdrop-filter:blur(14px)}
+.tag{background:#6366f126;color:#a5b4fc;border:1px solid #6366f144}.ok{color:#4ade80}.red{color:#f87171}
+input,select,textarea{background:rgba(255,255,255,.06);border:1px solid var(--l);color:var(--t);border-radius:12px}
+input:focus,select:focus,textarea:focus{outline:2px solid #6366f1aa;border-color:transparent}
+select option{background:#111833;color:#fff}input::placeholder,textarea::placeholder{color:#6b7699}
+.tabs{background:rgba(255,255,255,.06)}.tabs button.on{background:#6366f1;color:#fff}
+.err{background:#7f1d1d66;color:#fecaca}a{color:#67e8f9}
+header{background:rgba(10,15,30,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--l)}
+nav{background:rgba(10,15,30,.85);backdrop-filter:blur(16px);border-top:1px solid var(--l)}nav button.on{color:#22d3ee}
+.stat div{background:var(--c);border-color:var(--l)}
+#landing{background:transparent}.nav{background:rgba(10,15,30,.7);border-color:var(--l)}.hero2{background:transparent}
+.lv{background:var(--c);border:1px solid var(--l);border-left:4px solid #22d3ee}.steps .lv{background:var(--c);box-shadow:none}
+section[style*="f4f6fa"]{background:transparent!important}.band{background:var(--g)}.band .btn{background:#fff;color:#4338ca}.mq{background:#6366f133}
+.duo{display:grid;gap:30px;align-items:center}@media(min-width:800px){.duo{grid-template-columns:1.1fr .9fr}}
+.dp{background:var(--c);border:1px solid var(--l);border-radius:24px;padding:24px 10px 0}
+.tcta{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--c);border:1px solid var(--l);border-radius:24px;padding:28px}.tcta .btn{width:auto;padding:13px 26px;margin:0}
+#ai,#cls{background:var(--bg)}.ai-b{background:rgba(255,255,255,.07);border-color:var(--l);color:var(--t)}.ai-u{background:var(--g)}
+#ai form,#cls form{background:rgba(10,15,30,.92);border-color:var(--l)}#cls-cm{background:#0d1428}.ms{background:rgba(255,255,255,.08)}.ms.me{background:#4338ca}.mn{color:#67e8f9}
+.phd{background:var(--g);border-radius:22px;padding:20px;margin-bottom:14px;color:#fff;box-shadow:0 18px 44px -16px #6366f1}.phd h2{font-size:22px;margin:8px 0 0}
+.phd .bar{height:10px;background:#ffffff33;border-radius:9px;margin:14px 0 6px;overflow:hidden}.phd .bar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .6s}
+.phd .xp{display:flex;gap:8px;margin-top:10px}.phd .xp span{background:#ffffff26;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:700}
+.path{position:relative;display:flex;flex-direction:column;align-items:center;padding:20px 0 10px}
+.path::before{content:'';position:absolute;top:0;bottom:30px;left:50%;border-left:3px dashed #ffffff26}
+.pi{position:relative;display:flex;flex-direction:column;align-items:center;transform:translateX(var(--x));padding-bottom:30px}
+.pn{position:relative;width:76px;height:76px;border-radius:50%;border:0;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 0 #0007;transition:transform .12s,box-shadow .12s}
+.pn:active{transform:translateY(5px);box-shadow:0 3px 0 #0007}.pn svg{width:34px;height:34px}
+.pn.done{background:linear-gradient(135deg,#22c55e,#15803d)}.pn.cur{background:var(--g);animation:pulse 1.8s infinite}.pn.lock{background:#262f4d;color:#6b7699;cursor:not-allowed}
+.pn .st{position:absolute;top:-16px;background:#fff;color:#4338ca;font-size:10px;font-weight:800;padding:2px 9px;border-radius:20px}
+.pl{margin-top:12px;width:140px;text-align:center;font-size:11.5px;font-weight:600}
+@keyframes pulse{50%{box-shadow:0 8px 0 #0007,0 0 0 11px #6366f133}}
+.teacher nav [data-v=fees]{display:none}
+
+@keyframes cup{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}@keyframes sh{to{background-position:-200% 0}}
+#adm>*{animation:cup .45s cubic-bezier(.2,.7,.2,1) both}#adm>*:nth-child(2){animation-delay:.05s}#adm>*:nth-child(3){animation-delay:.1s}#adm>*:nth-child(n+4){animation-delay:.14s}
+.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}@media(min-width:700px){.kp{grid-template-columns:repeat(3,1fr)}}
+.kp>div{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:16px}.kp b{display:block;font:800 28px Sora,sans-serif;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}.kp span{font-size:12px;color:var(--m)}
+.sk{background:linear-gradient(90deg,#ffffff0d,#ffffff24,#ffffff0d);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:16px;height:72px;margin-bottom:10px}
+body{padding-bottom:0}#admin .wrap{max-width:1180px}
+#atabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-top:6px}#atabs button{flex:0 0 auto;padding:9px 14px;white-space:nowrap}
+@media(min-width:900px){#admin .wrap{display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:start}#atabs{flex-direction:column;position:sticky;top:76px;margin:0;padding:10px;background:var(--c);border:1px solid var(--l);border-radius:18px}#atabs button{text-align:left;padding:11px 14px}}
+body.light{--a:#2563eb;--bg:#e6f0fd;--c:#fff;--l:#c9dcf5;--t:#0f1d3a;--m:#51648a;background:linear-gradient(180deg,#d7e8fd,#eaf3ff 55%,#f5f9ff) fixed}
+body.light .hero2{background:linear-gradient(135deg,#dbeafe,#bfdbfe 60%,#e0f2fe);color:#0f1d3a}body.light .hero2 p{color:#35507d}body.light .hero2 .btn.gh{color:#0f1d3a;border-color:#9db9e2}
+body.light #l-tag{background:#ffffffb8!important;color:#1e3a8a!important}body.light .band{background:linear-gradient(135deg,#bfdbfe,#dbeafe);color:#0f1d3a}body.light .band .btn{background:var(--g);color:#fff}
+body.light .art svg rect:first-child{fill:#ffffff99;stroke:#9db9e2}body.light .art svg g{fill:#1e3a8a}body.light .art svg path[fill="#fff"]{fill:#1e3a8a}
+body.light .btn.gh{background:#fff}body.light input,body.light select,body.light textarea{background:#fff}body.light select option{background:#fff;color:#101a33}
+body.light .tabs{background:#e8ebf3}body.light .tabs button.on{background:#fff;color:var(--a)}
+body.light #ai,body.light #cls{background:var(--bg)}body.light .ai-b,body.light .ms{background:#fff;border-color:var(--l);color:var(--t)}body.light .ms.me{background:#d9fdd3;color:#101a33}
+body.light #ai form,body.light #cls form{background:#fff}body.light #cls-cm{background:#eef1f7}body.light .mn{color:#4f46e5}body.light .nav{background:rgba(255,255,255,.92)}body.light .mq{background:var(--a)}
+#thm{position:fixed;right:14px;bottom:86px;z-index:60;width:40px;height:40px;border-radius:50%;border:1px solid var(--l);background:var(--c);color:var(--t);display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(10px)}
+
+#cv{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column}#cv header{gap:10px}#cv iframe{flex:1;border:0;background:#fff;width:100%}
+</style></head><body>
+<div id="cv" class="h"><header><button class="lk" onclick="$('cv').classList.add('h')" style="margin:0;font-size:22px;color:var(--t)">&#8249;</button><b>Certificate</b><button class="btn sm" onclick="printCert()">Print / save PDF</button></header><iframe id="cv-f" title="Certificate"></iframe></div>
+<div class="pg" id="login"><div class="wrap" style="padding-top:70px">
+ <div class="brand"><span class="lg" data-lg></span><span class="sn" data-sn></span></div>
+ <h2 style="margin:18px 0 4px">Admin sign in</h2><p class="mut">For school staff only.</p>
+ <div id="a-err" class="err h"></div>
+ <button class="btn" id="gbtn" style="margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px" onclick="doLogin()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#fff" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg>Continue with Google</button></div></div>
+<div class="pg h" id="admin">
+ <header><div class="brand"><span class="lg" data-lg></span><span class="sn">Admin dashboard</span></div><button class="lk" onclick="auth.signOut()" style="margin:0">Log out</button></header>
+ <div class="wrap"><div class="tabs" id="atabs"><button data-t="home" onclick="adm('home')">Overview</button><button data-t="users" onclick="adm('users')">Users</button><button data-t="courses" onclick="adm('courses')">Courses</button><button data-t="teachers" onclick="adm('teachers')">Teachers</button><button data-t="results" onclick="adm('results')">Results</button><button data-t="exams" onclick="adm('exams')">Exams</button><button data-t="certs" onclick="adm('certs')">Certificates</button><button data-t="features" onclick="adm('features')">Features</button><button data-t="test" onclick="adm('test')">Test student</button><button data-t="posts" onclick="adm('posts')">Posts</button><button data-t="fees" onclick="adm('fees')">Fees</button><button data-t="live" onclick="adm('live')">Live</button><button data-t="send" onclick="adm('send')">Send</button><button data-t="set" onclick="adm('set')">Settings</button></div><div id="adm"></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+const FB={apiKey:"AIzaSyCnAE88d8NOHpMTA94i3Hd9IjWXgK8IMi0",authDomain:"billionaires-prediction.firebaseapp.com",projectId:"billionaires-prediction",storageBucket:"billionaires-prediction.firebasestorage.app",messagingSenderId:"951302460452",appId:"1:951302460452:web:a75b51508739785f6f74b1"};
+const ADMINS=["engroscar516@gmail.com","uzodinmachuks677@gmail.com"];
+firebase.initializeApp(FB);const auth=firebase.auth(),db=firebase.firestore(),TS=()=>firebase.firestore.FieldValue.serverTimestamp();
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'₦'+Number(n||0).toLocaleString();
+const dt=x=>x&&x.toDate?x.toDate().toLocaleDateString():'';
+const CLIST=s=>(s||'').split(/[,\n;|]+/).map(x=>x.trim()).filter(Boolean);
+let S={name:'Oscar Daxton Academy',tagline:'School Portal',classes:'Computer Repair,Software Installation,Graphic Design,Cyber Security,Cloud Infrastructure,Computer Networking,Digital Technology,CCTV & Smart Devices,Programming & Development,Electronics & IoT,Forex & Financial Education'};
+function show(id){document.querySelectorAll('.pg').forEach(e=>e.classList.add('h'));$(id).classList.remove('h');window.scrollTo(0,0)}
+function applyS(){document.documentElement.style.setProperty('--a',S.accent||'#1e40af');document.title=S.name+' Admin';
+ document.querySelectorAll('[data-sn]').forEach(e=>e.textContent=S.name);
+ document.querySelectorAll('[data-lg]').forEach(e=>e.innerHTML=S.logo?`<img src="${S.logo}" alt="">`:esc((S.name||'O')[0]))}
+db.collection('acad_settings').doc('main').get().then(d=>{if(d.exists)Object.assign(S,d.data());applyS()}).catch(applyS);
+function err(m){const e=$('a-err');e.textContent=m;e.classList.remove('h')}
+async function doLogin(){const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});try{await auth.signInWithPopup(pr)}catch(x){if(x.code!=='auth/popup-closed-by-user'&&x.code!=='auth/cancelled-popup-request')err(x.code==='auth/unauthorized-domain'?'This domain is not authorised in Firebase. Add it under Authentication > Settings > Authorized domains.':x.code==='auth/operation-not-allowed'?'Google sign-in is not enabled in Firebase yet.':'Could not sign in with Google. Try again.')}}
+auth.onAuthStateChanged(async u=>{
+ if(!u){show('login');return}
+ if(!ADMINS.includes((u.email||'').toLowerCase())){err('This account does not have admin access.');await auth.signOut();return}
+ const r=db.collection('acad_users').doc(u.uid);
+ if(!(await r.get()).exists)await r.set({name:u.displayName||'Admin',email:u.email,role:'admin',status:'verified',createdAt:TS()});
+ show('admin');adm('home');api('/admin/cleanup',{}).catch(()=>{});syncUnlock().catch(()=>{})});
+const del=(c,id,cb)=>confirm('Delete this?')&&db.collection(c).doc(id).delete().then(cb);
+function adm(t){document.querySelectorAll('#atabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));Promise.resolve(({home:aHome,users:aUsers,courses:aCourses,teachers:aTeachers,results:aResults,exams:aExams,certs:aCerts,features:aFeatures,test:aTest,posts:aPosts,fees:aFees,live:aLive,send:aSend,set:aSet})[t]()).catch(e=>{$('adm').innerHTML='<div class="card"><b class="red">Could not load this page</b><div class="mut">'+esc(e.message)+'</div><div class="mut" style="margin-top:6px">If this says permissions, update your Firestore rules.</div></div>'})}
+async function aUsers(){
+ const [s,en]=await Promise.all([db.collection('acad_users').get(),db.collection('acad_enroll').get()]);
+ const pu={};en.docs.forEach(d=>{const t=d.data().paidUntil;if(t)pu[d.id]=t.toDate()});const now=new Date();
+ const us=s.docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.role!=='admin').sort((x,y)=>((y.status==='pending')-(x.status==='pending'))||((pu[y.id]>now)?1:0)-((pu[x.id]>now)?1:0));
+ const act=us.filter(u=>pu[u.id]>now).length,wait=us.filter(u=>u.status==='pending').length;
+ $('adm').innerHTML=`<div class="stat"><div><b>${us.length}</b><span class="mut">Registered</span></div><div><b>${act}</b><span class="mut">Paid and active</span></div><div><b>${wait}</b><span class="mut">Awaiting approval</span></div></div>`+
+ (us.map(u=>`<div class="card"><b>${esc(u.name)}</b>${u.test?' <span class="tag">test</span>':''} <span class="tag">${pu[u.id]>now?'Paid until '+pu[u.id].toLocaleDateString():'Not paid'}</span>${u.status==='suspended'?' <span class="tag">suspended</span>':''}${u.status==='pending'?' <span class="tag">awaiting approval</span>':''}<div class="mut">${esc(u.role)} · ${esc(u.cls||'')}<br>${esc(u.email)} · ${esc(u.phone||'')}</div>
+ <div class="row2">${u.status==='pending'?`<button class="btn sm" onclick="setSt('${u.id}','verified')">Approve</button><button class="btn sm gh" onclick="setSt('${u.id}','suspended')">Reject</button>`:u.status==='suspended'?`<button class="btn sm" onclick="setSt('${u.id}','verified')">Reactivate</button>`:`<button class="btn sm gh" onclick="setSt('${u.id}','suspended')">Suspend</button>`}</div></div>`).join('')||'<p class="mut">No registrations yet.</p>')}
+const setSt=(id,s)=>db.collection('acad_users').doc(id).update({status:s}).then(aUsers);
+let PM=[];
+const readFile=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('Could not read the file.'));r.readAsDataURL(f)});
+const shrink=f=>readFile(f).then(src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1100/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.6))};i.onerror=()=>rej(new Error('Could not read an image.'));i.src=src}));
+async function putMedia(f){const data=await shrink(f);if(data.length>900000)throw new Error('An image is too large.');
+ const r=await db.collection('acad_media').add({data,kind:'image',name:f.name||'image',size:f.size,by:auth.currentUser.uid,createdAt:TS(),expireAt:firebase.firestore.Timestamp.fromMillis(Date.now()+21*864e5)});return {id:r.id}}
+async function aPosts(){PM=[];const s=await db.collection('acad_posts').orderBy('createdAt','desc').limit(20).get();
+ $('adm').innerHTML=`<div class="card"><label style="margin-top:0">Title</label><input id="p-t"><label>Category</label><select id="p-c"><option>News</option><option>Event</option><option>Notice</option><option>Academic</option></select><label>Message</label><textarea id="p-b"></textarea><label>Images (optional, up to 4)</label><input type="file" id="p-f" accept="image/*" multiple onchange="pickImgs(this)"><div class="mut" id="p-pv">Images are deleted automatically after 21 days. The text stays.</div><button class="btn" id="p-bt" style="margin-top:14px" onclick="addPost()">Publish post</button></div>`+
+ s.docs.map(d=>{const x=d.data();return `<div class="card row"><div><b>${esc(x.title)}</b><div class="mut">${esc(x.cat)} · ${dt(x.createdAt)}${(x.media||[]).length?' · '+x.media.length+' image(s)':''}</div></div><button class="lk red" onclick="del('acad_posts','${d.id}',aPosts)">Delete</button></div>`}).join('')}
+async function pickImgs(i){const fs=[...i.files].slice(0,4);$('p-pv').textContent='Preparing images...';$('p-bt').disabled=true;
+ try{PM=await Promise.all(fs.map(putMedia));$('p-pv').textContent=PM.length+' image(s) ready'}catch(e){PM=[];alert(e.message);$('p-pv').textContent=''}$('p-bt').disabled=false}
+async function addPost(){if(!$('p-t').value||!$('p-b').value)return alert('Add a title and message.');
+ await db.collection('acad_posts').add({title:$('p-t').value,cat:$('p-c').value,body:$('p-b').value,img:'',media:PM.map(m=>({id:m.id})),createdAt:TS()});alert('Published');adm('posts')}
+async function aFees(){
+ const [f,p,u]=await Promise.all([db.collection('acad_fees').get(),db.collection('acad_payments').get(),db.collection('acad_users').get()]);
+ const nm={};u.docs.forEach(d=>nm[d.id]=d.data().name);
+ const ps=p.docs.map(d=>d.data()).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+ const tot=ps.reduce((n,x)=>n+(x.amount||0),0);
+ $('adm').innerHTML=`<div class="stat"><div><b>${money(tot)}</b><span class="mut">Total received</span></div><div><b>${ps.length}</b><span class="mut">Payments</span></div></div>
+ <div class="card"><b>Academy fee</b><div class="mut">Students pay this to enter the hub. You can change it any time.</div><label>Amount (₦)</label><input id="e-a" type="number" value="${S.feeAmount||20000}"><label>Access length (months)</label><input id="e-m" type="number" value="${S.feeMonths||4}"><button class="btn" style="margin-top:14px" onclick="saveEnrol()">Save academy fee</button></div>
+ <div class="card"><b>New course price</b><div class="mut">Students see your other courses locked. They pay this once for each extra course they want to study.</div><label>Price per extra course (₦)</label><input id="cf-p" type="number" value="${S.courseFee||5000}"><button class="btn" style="margin-top:14px" onclick="saveCourseFee()">Save course price</button></div>
+ <div class="card"><b>Other fees (optional)</b><label>Fee name</label><input id="f-t" placeholder="e.g. Certificate fee"><label>Amount (₦)</label><input id="f-a" type="number"><button class="btn" style="margin-top:14px" onclick="addFee()">Add fee</button></div>`+
+ f.docs.filter(d=>!d.data().unlock).map(d=>{const x=d.data();return `<div class="card row"><div><b>${esc(x.title)}</b><div class="mut">${money(x.amount)}</div></div><button class="lk red" onclick="del('acad_fees','${d.id}',aFees)">Delete</button></div>`}).join('')+
+ '<h2 class="sec">Who has paid</h2>'+(ps.slice(0,50).map(x=>`<div class="card row"><div><b>${esc(nm[x.uid]||'Unknown')}</b><div class="mut">${esc(x.title)} · ${dt(x.createdAt)}</div></div><b>${money(x.amount)}</b></div>`).join('')||'<p class="mut">No payments yet.</p>')}
+async function saveEnrol(){const m=Number($('e-m').value),v=Number($('e-a').value);if(!v||!m)return alert('Enter the amount and months.');S.feeAmount=v;S.feeMonths=m;await db.collection('acad_settings').doc('main').set(S,{merge:true});alert('Saved. The new amount applies to the next payment.')}
+async function aLive(){
+ const [l,j]=await Promise.all([db.collection('acad_links').get(),db.collection('acad_joins').get()]);
+ const jn={};j.docs.forEach(d=>{const x=d.data();(jn[x.linkId]=jn[x.linkId]||[]).push(x)});
+ const cl=CLIST(S.classes);
+ const L=l.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+ $('adm').innerHTML=`<div class="card"><label style="margin-top:0">Class title</label><input id="l-t" placeholder="e.g. Cyber Security, week 1"><label>Platform</label><select id="l-k"><option>Zoom</option><option>WhatsApp</option><option>Google Meet</option><option>YouTube</option><option>Other</option></select><label>Link</label><input id="l-u" type="url" placeholder="https://"><label>Date and time</label><input id="l-w" placeholder="e.g. Saturday 4pm"><label>For</label><select id="l-c"><option value="all">All students</option>${cl.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button class="btn" style="margin-top:14px" onclick="addLive()">Share class link</button></div>`+
+ L.map(x=>{const J=jn[x.id]||[];return `<div class="card"><div class="row"><div><b>${esc(x.title)}</b><div class="mut">${esc(x.kind)} · ${esc(x.when||'')} · ${esc(x.course==='all'?'All students':x.course)}</div></div><button class="lk red" onclick="del('acad_links','${x.id}',aLive)">Delete</button></div><details><summary class="mut" style="cursor:pointer">${J.length} joined</summary><div class="mut">${J.map(y=>esc(y.name)).join(', ')||'No one yet.'}</div></details></div>`}).join('')}
+async function addLive(){const u=$('l-u').value.trim();if(!$('l-t').value||!/^https?:\/\//.test(u))return alert('Add a title and a full link starting with https://');
+ await db.collection('acad_links').add({title:$('l-t').value,kind:$('l-k').value,url:u,when:$('l-w').value,course:$('l-c').value,createdAt:TS()});aLive()}
+async function addFee(){const a=Number($('f-a').value);if(!$('f-t').value||!a)return alert('Enter a fee name and amount.');
+ await db.collection('acad_fees').add({title:$('f-t').value,amount:a,createdAt:TS()});aFees()}
+function aSet(){
+ $('adm').innerHTML=`<div class="card"><label style="margin-top:0">School logo</label><input type="file" accept="image/*" onchange="imgUp(this,'logo',240)"><label>Landing page photo</label><input type="file" accept="image/*" onchange="imgUp(this,'heroImg',900)"><div class="mut" id="lg-s"></div>
+ <label>School name</label><input id="s-n" value="${esc(S.name)}"><label>Tagline</label><input id="s-t" value="${esc(S.tagline)}">
+ <label>School phone</label><input id="s-ph" value="${esc(S.phone||'')}"><label>School email</label><input id="s-em" value="${esc(S.email||'')}"><label>Address</label><input id="s-ad" value="${esc(S.address||'')}">
+ <label>About the school (landing page)</label><textarea id="s-ab">${esc(S.about||'')}</textarea>
+ <label>Brand colour</label><input id="s-ac" type="color" value="${S.accent||'#1e40af'}" style="height:44px;padding:4px">
+ <label>Classes (comma separated)</label><textarea id="s-cl">${esc(S.classes)}</textarea>
+ <label>Paystack public key</label><input id="s-pk" value="${esc(S.paystackKey||'')}" placeholder="pk_live_..."><button class="btn" style="margin-top:14px" onclick="saveSet()">Save settings</button></div>`}
+function imgUp(inp,k,max){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{
+ const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+ const v=k==='logo'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.8);if(k==='post')PIMG=v;else S[k]=v;$('lg-s').textContent='Image ready.'+(k==='post'?'':' Tap Save settings.')};i.src=r.result};r.readAsDataURL(f)}
+async function saveSet(){
+ Object.assign(S,{name:$('s-n').value,tagline:$('s-t').value,about:$('s-ab').value,phone:$('s-ph').value,email:$('s-em').value,address:$('s-ad').value,accent:$('s-ac').value,classes:CLIST($('s-cl').value).join(','),paystackKey:$('s-pk').value.trim()});
+ await db.collection('acad_settings').doc('main').set(S,{merge:true});applyS();alert('Settings saved')}
+
+async function aSend(){
+ const [u,i]=await Promise.all([db.collection('acad_users').where('status','==','verified').get(),db.collection('acad_items').get()]);
+ const cl=CLIST(S.classes);
+ const L=i.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).slice(0,30);
+ $('adm').innerHTML=`<div class="card"><label style="margin-top:0">Type</label><select id="i-ty"><option value="lesson">Lesson / material</option><option value="homework">Homework</option><option value="timetable">Timetable</option><option value="result">Result</option><option value="message">Message</option></select>
+ <label>Send to</label><select id="i-to"><option value="all">Everyone</option>${cl.map(c=>`<option value="${esc(c)}">Class: ${esc(c)}</option>`).join('')}${u.docs.filter(d=>d.data().role!=='admin').map(d=>`<option value="${d.id}">${esc(d.data().name)} (${esc(d.data().cls||d.data().role)})</option>`).join('')}</select>
+ <label>Title</label><input id="i-t"><label>Details</label><textarea id="i-b"></textarea><button class="btn" style="margin-top:14px" onclick="addItem()">Send</button></div>`+
+ L.map(x=>`<div class="card row"><div><b>${esc(x.title)}</b><div class="mut">${esc(x.type)} · to ${esc(x.toName||x.to)}</div></div><button class="lk red" onclick="del('acad_items','${x.id}',aSend)">Delete</button></div>`).join('')}
+async function addItem(){if(!$('i-t').value||!$('i-b').value)return alert('Add a title and details.');
+ const o=$('i-to');await db.collection('acad_items').add({type:$('i-ty').value,to:o.value,toName:o.selectedOptions[0].text,title:$('i-t').value,body:$('i-b').value,createdAt:TS()});alert('Sent');aSend()}
+
+const API="https://billionaires-prediction-backend.onrender.com",CK=c=>c.replace(/[^A-Za-z0-9]+/g,'_').slice(0,80);
+let CL=[],CE=null;
+async function api(path,body){const t=await auth.currentUser.getIdToken();const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||'Something went wrong. Try again.');return j}
+async function aCourses(){try{await aCourses0()}catch(e){$('adm').innerHTML='<div class="card"><b class="red">Could not load courses</b><div class="mut">'+esc(e.message)+'</div><div class="mut" style="margin-top:6px">If this says permissions, add the acad_courses rule in Firestore rules.</div></div>'}}
+async function aCourses0(){CL=CLIST(S.classes);if((S.classes||'')!==CL.join(',')){S.classes=CL.join(',');db.collection('acad_settings').doc('main').set({classes:S.classes},{merge:true}).catch(()=>{})}
+ const ds=await Promise.all(CL.map(c=>db.collection('acad_courses').doc(CK(c)).get()));
+ $('adm').innerHTML=`<div class="card"><label style="margin-top:0">New course name (one at a time)</label><input id="nc" placeholder="e.g. Computer Networking"><button class="btn" style="margin-top:12px" onclick="addCourse()">Add course</button></div>`+
+ CL.map((c,i)=>{const n=ds[i].exists?(ds[i].data().topics||[]).length:0;return `<div class="card row"><div><b>${esc(c)}</b>${ds[i].exists&&ds[i].data().open===false?' <span class="tag">Closed</span>':''}<div class="mut">${n} topic${n===1?'':'s'}${n?'':' · not built yet'}</div></div><button class="btn sm" onclick="editCourse(${i})">Open and add lessons</button></div>`}).join('')}
+async function addCourse(){const n=$('nc').value.trim();if(!n)return alert('Type the course name.');
+ if(/[,;|\n]/.test(n))return alert('Add one course at a time. Remove the comma and add each course separately.');
+ if(CL.some(c=>c.toLowerCase()===n.toLowerCase()))return alert('That course already exists.');
+ S.classes=[...CL,n].join(',');await db.collection('acad_settings').doc('main').set({classes:S.classes},{merge:true});syncUnlock().catch(()=>{});aCourses()}
+async function editCourse(i){try{await editCourse0(i)}catch(e){alert('Could not open this course: '+e.message)}}
+async function editCourse0(i){const name=CL[i],d=await db.collection('acad_courses').doc(CK(name)).get(),x=d.exists?d.data():{};
+ CE={name,open:x.open!==false,desc:x.desc||'',ai:x.ai||'',topics:(x.topics||[]).map(t=>typeof t==='string'?{t,body:'',video:''}:{t:t.t||'',body:t.body||'',video:t.video||''})};drawCE()}
+function drawCE(){$('adm').innerHTML=`<button class="lk" onclick="aCourses()">‹ All courses</button>
+ <div class="card"><h3>${esc(CE.name)}</h3><label>Description (students see this)</label><textarea oninput="CE.desc=this.value">${esc(CE.desc)}</textarea>
+ <label>AI teacher instructions (optional: how the AI should teach this course)</label><textarea oninput="CE.ai=this.value">${esc(CE.ai)}</textarea>
+ <label style="display:flex;gap:8px;align-items:center;color:var(--t);margin-top:14px"><input type="checkbox" ${CE.open?'checked':''} onchange="CE.open=this.checked" style="width:auto">Open for new students to choose</label><div class="mut">Untick to hide this course from the course picker while you build it.</div></div>
+ <div class="card"><b>Topics</b><div class="mut">Students learn them in this order. Add your own lesson text and a video or resource link; the AI teaches from your lesson. Changing the order after students have started can shift their progress.</div>
+ ${CE.topics.map((t,i)=>`<div class="card" style="margin:10px 0 0"><div class="row"><b>Topic ${i+1}</b><span><button class="lk" onclick="mvT(${i},-1)">Up</button><button class="lk" onclick="mvT(${i},1)">Down</button><button class="lk red" onclick="rmT(${i})">Remove</button></span></div>
+ <label>Title</label><input value="${esc(t.t)}" oninput="CE.topics[${i}].t=this.value"><label>Your lesson (optional)</label><textarea style="min-height:120px" oninput="CE.topics[${i}].body=this.value">${esc(t.body)}</textarea>
+ <label>Video or resource link (optional)</label><input value="${esc(t.video)}" oninput="CE.topics[${i}].video=this.value"><button class="btn sm gh" style="margin-top:8px" onclick="draftT(${i})">Draft lesson with AI</button></div>`).join('')}
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm gh" onclick="addT()">Add topic</button><button class="btn sm gh" onclick="genT()">Generate topics with AI</button></div></div>
+ <button class="btn" onclick="saveCE()">Save course</button><button class="btn gh" onclick="delCourse()">Delete course</button>`}
+const addT=()=>{CE.topics.push({t:'',body:'',video:''});drawCE()};
+const rmT=i=>{if(confirm('Remove this topic?')){CE.topics.splice(i,1);drawCE()}};
+const mvT=(i,d)=>{const j=i+d;if(j<0||j>=CE.topics.length)return;[CE.topics[i],CE.topics[j]]=[CE.topics[j],CE.topics[i]];drawCE()};
+async function genT(){if(CE.topics.length&&!confirm('Replace the current topics (and your lesson text) with an AI-generated list?'))return;
+ try{const j=await api('/admin/outline',{course:CE.name,count:12});CE.topics=j.topics.map(t=>({t,body:'',video:''}));drawCE()}catch(e){alert(e.message)}}
+async function draftT(i){if(!CE.topics[i].t.trim())return alert('Give the topic a title first.');
+ try{const j=await api('/admin/lesson',{course:CE.name,title:CE.topics[i].t});CE.topics[i].body=j.body;drawCE()}catch(e){alert(e.message)}}
+async function saveCE(){try{await saveCE0()}catch(e){alert('Could not save: '+e.message+'. If it says permissions, add the acad_courses rule in Firestore rules.')}}
+async function saveCE0(){const tp=CE.topics.filter(t=>t.t.trim());await db.collection('acad_courses').doc(CK(CE.name)).set({course:CE.name,open:CE.open,desc:CE.desc,ai:CE.ai,topics:tp,updatedAt:TS()},{merge:true});alert('Saved');CE.topics=tp;drawCE()}
+async function delCourse(){if(!confirm('Delete this course and its topics? Students already registered for it will keep their account.'))return;
+ S.classes=CL.filter(c=>c!==CE.name).join(',');await db.collection('acad_settings').doc('main').set({classes:S.classes},{merge:true});await db.collection('acad_courses').doc(CK(CE.name)).delete();aCourses()}
+async function aQuizRes(){const s=await db.collection('acad_quiz_results').orderBy('createdAt','desc').limit(100).get();
+ $('rs').innerHTML=s.empty?'<p class="mut">No quiz results yet.</p>':s.docs.map(d=>{const x=d.data();return `<div class="card row"><div><b>${esc(x.name)}</b><div class="mut">${esc(x.course)} · Topic ${x.topic}: ${esc(x.title)}<br>${dt(x.createdAt)}</div></div><div style="text-align:right"><b>${x.score}/${x.total}</b><br><span class="tag">${x.passed?'Passed':'Not yet'}</span></div></div>`}).join('')}
+
+function tsBox(j,h){return `<div class="card" style="border:1px solid var(--a)"><b>${h}</b><div style="margin-top:6px">Site: ${esc(location.href.replace(/admin\.html.*$/,''))}<br>Email: <b>${esc(j.email)}</b><br>Password: <b>${esc(j.password)}</b></div><div class="mut">Open the student site in a private window and log in with these details. Copy them now; the password is not shown again.</div></div>`}
+async function aTest(){CL=CLIST(S.classes);
+ const s=await db.collection('acad_users').where('test','==',true).get();
+ $('adm').innerHTML=`<div class="card"><b>Test students</b><div class="mut">Create a practice student to see exactly what your students see. Make two in the same course to test the class chat.</div>
+ <label>Course</label><select id="ts-c"><option value="">Let the student choose (see the course picker)</option>${CL.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+ <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="ts-b" checked style="width:auto">Skip payment and approval</label>
+ <div class="mut">Untick it to test the real flow: the student must pay and wait for your approval.</div>
+ <button class="btn" style="margin-top:12px" onclick="mkTest()">Create test student</button></div><div id="ts-o"></div>`+
+ s.docs.map(d=>{const x=d.data();return `<div class="card row"><div><b>${esc(x.name)}</b> <span class="tag">${esc(x.status)}</span><div class="mut">${esc(x.cls||'')} · ${esc(x.email)}</div></div><div><button class="btn sm gh" onclick="tsAct('reset','${d.id}')">New password</button><button class="lk red" onclick="tsAct('delete','${d.id}')">Delete</button></div></div>`}).join('')}
+async function mkTest(){try{const j=await api('/admin/test-student',{action:'create',course:$('ts-c').value,bypass:$('ts-b').checked});await aTest();$('ts-o').innerHTML=tsBox(j,'Test student created')}catch(e){alert(e.message)}}
+async function tsAct(a,uid){if(a==='delete'&&!confirm('Delete this test student?'))return;try{const j=await api('/admin/test-student',{action:a,uid});await aTest();if(a==='reset')$('ts-o').innerHTML=tsBox(j,'New password set')}catch(e){alert(e.message)}}
+
+let TA=[];
+async function aTeachers(){const s=await db.collection('acad_teacher_apps').get();
+ TA=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ $('adm').innerHTML=TA.length?TA.map(a=>`<div class="card"><b>${esc(a.name)}</b> <span class="tag">${esc(a.status)}</span><div class="mut">${esc(a.email)} · ${esc(a.phone)}</div>
+ <div style="margin-top:8px"><b>Qualification:</b> ${esc(a.qual)}<br><b>Experience:</b> ${esc(a.exp)} years<br><b>About:</b> ${esc(a.about||'-')}${a.link?`<br><b>Link:</b> <a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.link)}</a>`:''}</div>
+ <div class="mut" style="margin-top:8px">Certificates submitted (tap to enlarge)</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${(a.certs||[]).map((c,k)=>`<img src="${c}" alt="" style="height:90px;border-radius:8px;cursor:pointer;border:1px solid var(--l)" onclick="bigImg('${a.id}',${k})">`).join('')}</div>
+ ${a.status==='pending'?`<div class="mut" style="margin-top:10px">Courses to approve</div>${(a.courses||[]).map(c=>`<label style="display:flex;gap:8px;align-items:center;color:var(--t);margin:4px 0"><input type="checkbox" class="ap-${a.id}" value="${esc(c)}" checked style="width:auto">${esc(c)}</label>`).join('')}<div class="row2"><button class="btn sm" onclick="tApprove('${a.id}')">Approve teacher</button><button class="btn sm gh" onclick="tReject('${a.id}')">Reject</button></div>`:`<div class="mut" style="margin-top:8px">Courses: ${esc((a.approved||a.courses||[]).join(', '))}${a.note?'<br>Note: '+esc(a.note):''}</div>${a.status==='approved'?`<button class="lk red" onclick="tRevoke('${a.id}')">Revoke access</button>`:''}`}</div>`).join(''):'<p class="mut">No teacher applications yet.</p>'}
+function bigImg(id,k){const a=TA.find(x=>x.id===id),o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99;background:#000d;display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-out';o.innerHTML=`<img src="${a.certs[k]}" alt="" style="max-width:100%;max-height:100%;border-radius:10px">`;o.onclick=()=>o.remove();document.body.appendChild(o)}
+async function tApprove(id){const cs=[...document.querySelectorAll('.ap-'+id+':checked')].map(x=>x.value);if(!cs.length)return alert('Select at least one course.');
+ await db.collection('acad_users').doc(id).update({status:'verified',teach:cs,note:''});await db.collection('acad_teacher_apps').doc(id).update({status:'approved',approved:cs,reviewedAt:TS()});aTeachers()}
+async function tReject(id){const n=prompt('Reason for rejecting (the applicant will see it):');if(n===null)return;
+ await db.collection('acad_users').doc(id).update({status:'rejected',note:n});await db.collection('acad_teacher_apps').doc(id).update({status:'rejected',note:n,reviewedAt:TS()});aTeachers()}
+async function tRevoke(id){if(!confirm('Remove this teacher\'s access?'))return;
+ await db.collection('acad_users').doc(id).update({status:'suspended'});await db.collection('acad_teacher_apps').doc(id).update({status:'revoked'});aTeachers()}
+
+async function aHome(){$('adm').innerHTML='<div class="sk" style="height:110px"></div><div class="sk"></div>';
+ const [u,t,q,ex,ce]=await Promise.all([db.collection('acad_users').get(),db.collection('acad_teacher_apps').where('status','==','pending').get(),db.collection('acad_quiz_results').limit(500).get(),api('/admin/exam/list',{}).catch(()=>null),api('/admin/cert/list',{}).catch(()=>null)]);
+ const us=u.docs.map(d=>d.data()),stu=us.filter(x=>x.role==='student'||x.role==='parent'),wait=stu.filter(x=>x.status==='pending').length,tch=us.filter(x=>x.role==='teacher'&&x.status==='verified').length;
+ $('adm').innerHTML=`<div class="kp"><div><b>${stu.length}</b><span>Students</span></div><div><b>${wait}</b><span>Awaiting approval</span></div><div><b>${t.size}</b><span>Teacher applications</span></div><div><b>${tch}</b><span>Active teachers</span></div><div><b>${q.size}</b><span>Quizzes taken</span></div><div><b>${CLIST(S.classes).length}</b><span>Courses</span></div><div><b>${ex?ex.exams.filter(x=>x.live).length:'-'}</b><span>Live exams</span></div><div><b>${ce?ce.certificates.filter(x=>!x.revoked).length:'-'}</b><span>Certificates issued</span></div></div>
+ <div class="card"><b>Quick actions</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" onclick="adm('courses')">Add course or lesson</button><button class="btn sm gh" onclick="adm('posts')">New post with images</button><button class="btn sm gh" onclick="adm('teachers')">Review teachers</button><button class="btn sm gh" onclick="adm('users')">Approve students</button><button class="btn sm gh" onclick="adm('exams')">Create an exam</button><button class="btn sm gh" onclick="adm('certs')">Certificates</button></div></div>`}
+
+/* ================= exams ================= */
+let XL=[],XE=null;
+const xSet=o=>`<label>Time allowed (minutes, 5 to 300)</label><input id="xs-m" type="number" min="5" max="300" value="${o.mins||60}"><label>Pass mark (%)</label><input id="xs-p" type="number" min="1" max="100" value="${o.pass||50}"><label>Maximum attempts per student (0 = unlimited)</label><input id="xs-a" type="number" min="0" max="20" value="${o.maxAttempts||0}">
+<label style="display:flex;gap:8px;align-items:center;color:var(--t)"><input type="checkbox" id="xs-r" ${o.needAll===false?'':'checked'} style="width:auto">Student must finish every lesson first</label>
+<label style="display:flex;gap:8px;align-items:center;color:var(--t)"><input type="checkbox" id="xs-l" ${o.live?'checked':''} style="width:auto">Make it live for students now</label>`;
+const xVals=()=>({time_mins:+$('xs-m').value||60,pass_mark:+$('xs-p').value||50,max_attempts:+$('xs-a').value||0,require_course_complete:$('xs-r').checked,live:$('xs-l').checked});
+function xSync(){if(!XE||!$('xs-m'))return;const v=xVals();Object.assign(XE,{mins:v.time_mins,pass:v.pass_mark,maxAttempts:v.max_attempts,needAll:v.require_course_complete,live:v.live})}
+async function aExams(){CL=CLIST(S.classes);const j=await api('/admin/exam/list',{});XL=j.exams;
+ $('adm').innerHTML=`<div class="row" style="margin-bottom:10px"><h2 class="sec" style="margin:0">Exams</h2><span style="display:flex;gap:6px"><button class="btn sm" onclick="xAI()">Create with AI</button><button class="btn sm gh" onclick="xNew()">Write manually</button></span></div>`+
+ (j.exams.length?j.exams.map(e=>`<div class="card"><b>${esc(e.title)}</b> <span class="tag">${e.live?'Live':'Draft'}</span>${e.src==='ai'?' <span class="tag">AI</span>':''}<div class="mut">${esc(e.course)} · ${e.quiz} multiple-choice · ${e.theory} theory · ${e.mins} min · pass ${e.pass}%</div><div class="mut">${e.attempts} attempt(s) · ${e.students} student(s) · ${e.students_passed} passed</div>
+ <div class="row2" style="flex-wrap:wrap;align-items:center"><button class="btn sm" onclick="xEdit('${e.id}')">Edit</button><button class="btn sm gh" onclick="xRes('${e.id}')">Results</button><button class="btn sm gh" onclick="xLive('${e.id}',${!e.live})">${e.live?'Take offline':'Go live'}</button><button class="lk red" style="margin:0" onclick="xDel('${e.id}')">Delete</button></div></div>`).join(''):'<p class="mut">No exams yet. Let the AI write one from your course topics, or write your own.</p>')}
+function xAI(){CL=CLIST(S.classes);$('adm').innerHTML=`<button class="lk" style="color:var(--a)" onclick="aExams()">‹ All exams</button><div class="card"><h3>Create an exam with AI</h3><div class="mut">The AI writes questions from the course topics. You can edit them afterwards. The course must already have topics.</div>
+ <label>Course</label><select id="xa-c">${CL.map(c=>`<option>${esc(c)}</option>`).join('')}</select><label>Exam title</label><input id="xa-t" placeholder="e.g. Final exam">
+ <label>Multiple-choice questions (0 to 40)</label><input id="xa-q" type="number" min="0" max="40" value="10"><label>Theory questions (0 to 10)</label><input id="xa-h" type="number" min="0" max="10" value="3">${xSet({})}
+ <button class="btn" id="xa-b" style="margin-top:14px" onclick="xGen()">Write the exam</button><div class="mut" id="xa-s"></div></div>`}
+async function xGen(){const nq=+$('xa-q').value||0,nt=+$('xa-h').value||0;if(nq+nt<1)return alert('Ask for at least one question.');
+ const b=$('xa-b');b.disabled=true;b.textContent='Writing the exam...';$('xa-s').textContent='This can take up to a minute. Please wait.';
+ try{const r=await api('/admin/exam/ai',{course:$('xa-c').value,title:$('xa-t').value.trim(),quiz:nq,theory:nt,...xVals()});
+  alert('Exam created with '+r.quiz+' multiple-choice and '+r.theory+' theory question(s)'+((r.quiz<nq||r.theory<nt)?' (you asked for '+nq+' and '+nt+'; the AI could not finish them all)':'')+'. Read it through before going live.');xEdit(r.id)}
+ catch(e){alert(e.message);b.disabled=false;b.textContent='Write the exam';$('xa-s').textContent=''}}
+function xNew(){CL=CLIST(S.classes);XE={id:'',course:CL[0]||'',title:'',mins:60,pass:50,maxAttempts:0,needAll:true,live:false,src:'manual',questions:[]};drawXE()}
+async function xEdit(id){CL=CLIST(S.classes);try{const e=await api('/admin/exam/get',{id});
+ XE={id:e.id,course:e.course,title:e.title||'',mins:e.mins||60,pass:e.pass||50,maxAttempts:e.maxAttempts||0,needAll:e.needAll!==false,live:!!e.live,src:e.src||'manual',questions:(e.questions||[]).map(q=>q.k==='quiz'?{k:'quiz',q:q.q,o:[...q.o],a:q.a,w:q.w||'',pts:q.pts||1}:{k:'theory',q:q.q,model:q.model||'',keys:[...(q.keys||[])],pts:q.pts||3})};drawXE()}catch(e){alert(e.message)}}
+function xqHtml(q,i){const hd=`<div class="row"><b>${i+1}. ${q.k==='quiz'?'Multiple-choice':'Theory'}</b><span><button class="lk" style="color:var(--a)" onclick="xMv(${i},-1)">Up</button> <button class="lk" style="color:var(--a)" onclick="xMv(${i},1)">Down</button> <button class="lk red" onclick="xRm(${i})">Remove</button></span></div>`;
+ if(q.k==='quiz')return `<div class="card">${hd}<label>Question</label><textarea oninput="XE.questions[${i}].q=this.value">${esc(q.q)}</textarea><label>Options (tick the correct one)</label>`+
+  q.o.map((o,k)=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="radio" name="xr${i}" ${q.a===k?'checked':''} onchange="XE.questions[${i}].a=${k}" style="width:auto"><input value="${esc(o)}" oninput="XE.questions[${i}].o[${k}]=this.value"><button class="lk red" style="margin:0" onclick="xRmO(${i},${k})">x</button></div>`).join('')+
+  `<button class="lk" style="color:var(--a)" onclick="xAddO(${i})">+ Add option</button><label>Explanation shown after the exam (optional)</label><input value="${esc(q.w||'')}" oninput="XE.questions[${i}].w=this.value"><label>Points (1 to 10)</label><input type="number" min="1" max="10" value="${q.pts}" oninput="XE.questions[${i}].pts=+this.value||1"></div>`;
+ return `<div class="card">${hd}<label>Question</label><textarea oninput="XE.questions[${i}].q=this.value">${esc(q.q)}</textarea><label>Model answer (what a good answer says)</label><textarea oninput="XE.questions[${i}].model=this.value">${esc(q.model)}</textarea><label>Key points, one per line (the marking is checked against these)</label><textarea oninput="XE.questions[${i}].keys=this.value.split('\\n')">${esc((q.keys||[]).join('\n'))}</textarea><label>Points (1 to 20)</label><input type="number" min="1" max="20" value="${q.pts}" oninput="XE.questions[${i}].pts=+this.value||1"></div>`}
+function drawXE(){const cs=(!XE.course||CL.includes(XE.course))?CL:[XE.course,...CL];
+ $('adm').innerHTML=`<button class="lk" style="color:var(--a)" onclick="aExams()">‹ All exams</button><div class="card"><h3>${XE.id?'Edit exam':'New exam'}</h3><label>Course</label><select onchange="XE.course=this.value">${cs.map(c=>`<option ${c===XE.course?'selected':''}>${esc(c)}</option>`).join('')}</select><label>Title</label><input value="${esc(XE.title)}" oninput="XE.title=this.value">${xSet(XE)}</div>`+
+ XE.questions.map(xqHtml).join('')+`<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm gh" onclick="xAddQ('quiz')">Add multiple-choice</button><button class="btn sm gh" onclick="xAddQ('theory')">Add theory question</button></div></div><button class="btn" onclick="xSave()">Save exam</button>`}
+function xAddQ(k){xSync();XE.questions.push(k==='quiz'?{k:'quiz',q:'',o:['','','',''],a:0,w:'',pts:1}:{k:'theory',q:'',model:'',keys:[],pts:3});drawXE();window.scrollTo(0,document.body.scrollHeight)}
+function xRm(i){if(!confirm('Remove this question?'))return;xSync();XE.questions.splice(i,1);drawXE()}
+function xMv(i,d){const j=i+d;if(j<0||j>=XE.questions.length)return;xSync();[XE.questions[i],XE.questions[j]]=[XE.questions[j],XE.questions[i]];drawXE()}
+function xAddO(i){const q=XE.questions[i];if(q.o.length>=6)return alert('Up to 6 options.');xSync();q.o.push('');drawXE()}
+function xRmO(i,k){const q=XE.questions[i];if(q.o.length<=2)return alert('A question needs at least 2 options.');xSync();q.o.splice(k,1);if(q.a===k)q.a=0;else if(q.a>k)q.a--;drawXE()}
+async function xSave(){xSync();const qs=[];
+ for(let i=0;i<XE.questions.length;i++){const q=XE.questions[i],n='Question '+(i+1);
+  if(!(q.q||'').trim())return alert(n+' has no text.');
+  if(q.k==='quiz'){const o=q.o.map(x=>x.trim());if(o.some(x=>!x))return alert(n+' has an empty option. Fill it in or remove it.');qs.push({k:'quiz',q:q.q,o,a:q.a,w:q.w||'',pts:q.pts})}
+  else{const keys=(q.keys||[]).map(x=>x.trim()).filter(Boolean);if(!(q.model||'').trim())return alert(n+' needs a model answer.');if(!keys.length)return alert(n+' needs at least one key point.');qs.push({k:'theory',q:q.q,model:q.model,keys,pts:q.pts})}}
+ if(!qs.length)return alert('Add at least one question.');if(!XE.course)return alert('Choose the course.');if(!XE.title.trim())return alert('Give the exam a title.');
+ try{const r=await api('/admin/exam/save',{id:XE.id,course:XE.course,title:XE.title,time_mins:XE.mins,pass_mark:XE.pass,max_attempts:XE.maxAttempts,require_course_complete:XE.needAll,live:XE.live,src:XE.src,questions:qs});XE.id=r.id;alert('Saved: '+r.quiz+' multiple-choice and '+r.theory+' theory question(s).');aExams()}
+ catch(e){alert(e.message)}}
+async function xLive(id,v){try{await api('/admin/exam/live',{id,live:v});aExams()}catch(e){alert(e.message)}}
+async function xDel(id){if(!confirm('Delete this exam? Students will no longer see it. Past results stay.'))return;try{await api('/admin/exam/delete',{id});aExams()}catch(e){alert(e.message)}}
+async function xRes(id){const e=XL.find(x=>x.id===id)||{};const j=await api('/admin/exam/results',{id});
+ $('adm').innerHTML=`<button class="lk" style="color:var(--a)" onclick="aExams()">‹ All exams</button><h2 class="sec" style="margin-top:6px">${esc(e.title||'Exam')} results</h2><div class="mut" style="margin-bottom:10px">${j.results.length} submitted attempt(s), newest first.</div>`+
+ (j.results.map(r=>`<div class="card row"><div><b>${esc(r.name)}</b><div class="mut">${r.finished?new Date(r.finished).toLocaleString():''}${r.late?' · submitted late':''}</div></div><div style="text-align:right"><b>${r.percent}%</b><br><span class="tag">${r.passed?'Passed':'Not passed'}</span></div></div>`).join('')||'<p class="mut">No one has taken this exam yet.</p>')}
+
+/* ================= certificates ================= */
+let CF='';
+async function aCerts(){CL=CLIST(S.classes);
+ const [j,us,cfg]=await Promise.all([api('/admin/cert/list',CF?{course:CF}:{}),db.collection('acad_users').where('role','==','student').get(),api('/admin/config/get',{}).then(r=>r.config).catch(()=>S)]);
+ const st=us.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+ j.certificates.forEach(c=>CERTL[c.serial]=c);const g=(k,d)=>cfg[k]!==undefined&&cfg[k]!==''?cfg[k]:d;
+ $('adm').innerHTML=`<div class="card"><h3>Certificate wording</h3><div class="mut">What students see on the printed certificate. The school logo, name and brand colour come from Settings.</div>
+ <label>Heading</label><input id="ct-t" value="${esc(g('certTitle','Certificate of Completion'))}"><label>Line above the course name</label><input id="ct-x" value="${esc(g('certText','has successfully completed the course'))}">
+ <label>Signed by (name)</label><input id="ct-n" value="${esc(g('signName',''))}"><label>Signer's title</label><input id="ct-s" value="${esc(g('signTitle','Director'))}">
+ <label style="display:flex;gap:8px;align-items:center;color:var(--t)"><input type="checkbox" id="ct-e" ${g('certNeedsExams',true)!==false?'checked':''} style="width:auto">Student must also pass every live exam</label>
+ <div class="mut">Certificates are always issued only after every lesson is finished (unless you issue one by hand below).</div><button class="btn" style="margin-top:12px" onclick="cSaveCfg()">Save certificate wording</button></div>
+ <div class="card"><h3>Certificate images</h3><div class="mut">Add a seal or stamp, a signature picture and an optional background. The school logo from Settings is also shown. Use small clear pictures (a PNG with a see-through background looks best).</div>
+ <label>Seal or stamp</label><input type="file" accept="image/*" onchange="cImg(this,'certSeal',240,1)"><label>Signature</label><input type="file" accept="image/*" onchange="cImg(this,'certSign',320,1)"><label>Background (optional, faded behind the text)</label><input type="file" accept="image/*" onchange="cImg(this,'certBg',900,0)"><div class="mut" id="ci-s">${['certSeal','certSign','certBg'].filter(k=>S[k]).length} of 3 images added.</div>
+ <div class="row2" style="flex-wrap:wrap"><button class="btn sm" onclick="cSaveImg()">Save images</button><button class="btn sm gh" onclick="cPrev()">Preview certificate</button><button class="btn sm gh" onclick="cDel()">Remove all images</button></div></div>
+ <div class="card"><h3>Issue a certificate by hand</h3><div class="mut">Skips the lesson and exam checks. Use it for a special case.</div><label>Student</label><select id="ci-u" onchange="cPick()">${st.map(u=>`<option value="${u.id}" data-c="${esc(u.cls||'')}">${esc(u.name)} (${esc(u.cls||'no course')})</option>`).join('')||'<option value="">No students</option>'}</select>
+ <label>Course</label><select id="ci-c">${CL.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button class="btn" style="margin-top:12px" onclick="cIssue()">Issue certificate</button></div>
+ <div class="row" style="margin:16px 0 8px"><h2 class="sec" style="margin:0">Issued certificates</h2><select id="cf-c" style="width:auto;max-width:55%" onchange="CF=this.value;aCerts()"><option value="">All courses</option>${CL.map(c=>`<option ${c===CF?'selected':''}>${esc(c)}</option>`).join('')}</select></div>`+
+ (j.certificates.map(c=>`<div class="card"><b>${esc(c.name)}</b> ${c.revoked?'<span class="tag">revoked</span>':''}<div class="mut">${esc(c.course)} · overall ${c.avg}%${c.issued?' · '+new Date(c.issued).toLocaleDateString():''}<br>No. ${esc(c.serial)}</div><div class="row2"><button class="btn sm" onclick="cOpen('${esc(c.serial)}')">View</button><button class="btn sm gh" onclick="cRev('${esc(c.serial)}',${!c.revoked})">${c.revoked?'Restore':'Revoke'}</button></div></div>`).join('')||'<p class="mut">No certificates issued yet.</p>');cPick()}
+function cPick(){const u=$('ci-u');if(!u||!u.selectedOptions[0])return;const c=u.selectedOptions[0].dataset.c;if(c)$('ci-c').value=c}
+async function cSaveCfg(){const v={certTitle:$('ct-t').value.trim(),certText:$('ct-x').value.trim(),signName:$('ct-n').value.trim(),signTitle:$('ct-s').value.trim(),certNeedsExams:$('ct-e').checked};
+ try{await api('/admin/config/save',{values:v});Object.assign(S,v);alert('Certificate wording saved.')}catch(e){alert(e.message)}}
+async function cIssue(){const uid=$('ci-u').value,course=$('ci-c').value;if(!uid||!course)return alert('Choose the student and the course.');if(!confirm('Issue a certificate to this student now?'))return;
+ try{const c=await api('/admin/cert/issue',{uid,course});alert('Certificate '+c.serial+' is ready.');aCerts()}catch(e){alert(e.message)}}
+async function cRev(serial,r){if(!confirm(r?'Revoke this certificate? It will stop verifying as valid.':'Restore this certificate?'))return;try{await api('/admin/cert/revoke',{serial,revoked:r});aCerts()}catch(e){alert(e.message)}}
+let CERTL={};
+function certPage(c){const A=esc(S.accent||'#1d4ed8'),d=c.issued?new Date(c.issued).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'',
+ bg=imgOK(S.certBg)?`background:linear-gradient(#ffffffd9,#ffffffd9),url(${S.certBg}) center/cover;`:'background:#fff;',
+ im=(u,h)=>imgOK(u)?`<img src="${u}" style="height:${h}px;max-width:200px;object-fit:contain">`:'',
+ vu=location.origin+location.pathname.replace(/[^\/]*$/,'')+'?verify='+c.serial;
+ return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>@page{size:A4 landscape;margin:0}body{margin:0;background:#eef2f9;font-family:Georgia,serif;color:#0f1d3a}.c{max-width:980px;margin:16px auto;${bg}border:14px double ${A};padding:34px 28px;text-align:center;box-sizing:border-box}h1{font-size:clamp(24px,5vw,40px);letter-spacing:2px;margin:10px 0;color:${A}}.n{font-size:clamp(24px,5vw,38px);font-style:italic;border-bottom:2px solid #cbd5e1;display:inline-block;padding:6px 26px;margin:14px 0}.s{display:flex;justify-content:space-around;align-items:flex-end;margin-top:30px;font-size:14px;gap:12px;flex-wrap:wrap}.s>span{display:block;min-width:160px}.s div{border-top:1px solid #64748b;padding-top:6px}@media print{body{background:#fff}.c{margin:0;max-width:none;min-height:100vh}}</style></head><body><div class="c">${im(S.logo,64)}<div style="font-size:17px;letter-spacing:3px">${esc(String(S.name||'').toUpperCase())}</div><h1>${esc(S.certTitle||'Certificate of Completion')}</h1><div>This certifies that</div><div class="n">${esc(c.name)}</div><div style="font-size:18px">${esc(S.certText||'has successfully completed the course')}</div><div style="font-size:28px;font-weight:bold;margin:12px 0">${esc(c.course)}</div><div>with an overall exam score of ${c.avg||0}%</div><div class="s"><span><div>${esc(d)}<br>Date issued</div></span><span>${im(S.certSeal,92)}</span><span>${im(S.certSign,52)}<div>${esc(S.signName||'')}<br>${esc(S.signTitle||'Director')}</div></span></div><p style="font-size:12px;color:#64748b;margin-top:22px">Certificate no. ${esc(c.serial)} · Verify at ${esc(vu)}</p></div></body></html>`}
+const imgOK=u=>/^data:image\//.test(u||'');
+const cShow=c=>{$('cv-f').srcdoc=certPage(c);$('cv').classList.remove('h')};
+const cOpen=s=>CERTL[s]&&cShow(CERTL[s]);
+function printCert(){const w=$('cv-f').contentWindow;w.focus();w.print()}
+function cPrev(){cShow({name:'Student Name',course:CLIST(S.classes)[0]||'Course name',avg:85,serial:'ODA-SAMPLE',issued:new Date().toISOString()})}
+function cImg(inp,k,max,png){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);S[k]=png?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.6);$('ci-s').textContent='Image ready. Tap Save images.'};i.src=r.result};r.readAsDataURL(f)}
+async function cSaveImg(){if(JSON.stringify(S).length>900000)return alert('The images are too big to save. Use smaller pictures or skip the background.');
+ try{await db.collection('acad_settings').doc('main').set({certSeal:S.certSeal||'',certSign:S.certSign||'',certBg:S.certBg||''},{merge:true});alert('Certificate images saved.')}catch(e){alert('Could not save: '+e.message)}}
+async function cDel(){if(!confirm('Remove the seal, signature and background?'))return;Object.assign(S,{certSeal:'',certSign:'',certBg:''});await cSaveImg();aCerts()}
+async function saveCourseFee(){const v=Number($('cf-p').value);if(!v||v<100)return alert('Enter a price of at least 100.');
+ try{S.courseFee=v;await db.collection('acad_settings').doc('main').set({courseFee:v},{merge:true});await syncUnlock();alert('Saved. Each extra course now costs '+money(v)+' to unlock.')}catch(e){alert(e.message)}}
+async function syncUnlock(){const price=Number(S.courseFee)||5000,ex={};(await db.collection('acad_fees').get()).docs.forEach(d=>{if(d.data().unlock)ex[d.id]=d.data()});
+ for(const c of CLIST(S.classes)){const id='unlock_'+CK(c),e=ex[id];if(!e||e.amount!==price||e.unlock!==c)await db.collection('acad_fees').doc(id).set({title:'New course: '+c,amount:price,unlock:c,createdAt:TS()},{merge:true})}}
+
+
+/* ================= extra features (pages and links) ================= */
+let FL=[],FE=null;
+const FIC=['star','book','link','video','calendar','megaphone','gift','help','info','chat','trophy','briefcase'];
+async function aFeatures(){CL=CLIST(S.classes);const j=await api('/admin/feature/list',{});FL=j.features;
+ $('adm').innerHTML=`<div class="row" style="margin-bottom:6px"><h2 class="sec" style="margin:0">Extra features</h2><button class="btn sm" onclick="fNew()">Add feature</button></div><div class="mut" style="margin-bottom:10px">Add a page (rules, FAQ, study tips) or a link (a form, a WhatsApp group). It shows on the home screen of the people you choose.</div>`+
+ (FL.map(f=>`<div class="card"><b>${esc(f.title)}</b> <span class="tag">${f.kind==='link'?'Link':'Page'}</span>${f.enabled===false?' <span class="tag">hidden</span>':''}<div class="mut">Shown to: ${esc(f.audience==='all'?'Everyone':f.audience==='teachers'?'Teachers only':f.audience)} · order ${f.order??100} · icon ${esc(f.icon||'star')}${f.kind==='link'?'<br>'+esc(f.url||''):''}</div>
+ <div class="row2" style="align-items:center"><button class="btn sm" onclick="fEdit('${f.id}')">Edit</button><button class="btn sm gh" onclick="fToggle('${f.id}')">${f.enabled===false?'Show':'Hide'}</button><button class="lk red" style="margin:0" onclick="fDel('${f.id}')">Delete</button></div></div>`).join('')||'<p class="mut">Nothing added yet.</p>')}
+function fNew(){FE={id:'',title:'',kind:'page',content:'',url:'',icon:'star',audience:'all',enabled:true,order:100};drawFE()}
+function fEdit(id){const f=FL.find(x=>x.id===id);if(!f)return;FE={id:f.id,title:f.title||'',kind:f.kind||'page',content:f.content||'',url:f.url||'',icon:f.icon||'star',audience:f.audience||'all',enabled:f.enabled!==false,order:f.order??100};drawFE()}
+function drawFE(){const aud=['all','teachers',...CL];if(!aud.includes(FE.audience))aud.push(FE.audience);
+ $('adm').innerHTML=`<button class="lk" style="color:var(--a)" onclick="aFeatures()">‹ All features</button><div class="card"><h3>${FE.id?'Edit feature':'New feature'}</h3>
+ <label>Title</label><input id="fe-t" maxlength="60" value="${esc(FE.title)}"><label>Type</label><select id="fe-k" onchange="fKind()"><option value="page" ${FE.kind==='page'?'selected':''}>Page (text students read in the app)</option><option value="link" ${FE.kind==='link'?'selected':''}>Link (opens a website)</option></select>
+ <div id="fe-pg"><label>Page text</label><textarea id="fe-c" style="min-height:170px">${esc(FE.content)}</textarea></div><div id="fe-ln"><label>Link (must start with https://)</label><input id="fe-u" value="${esc(FE.url)}" placeholder="https://"></div>
+ <label>Icon</label><select id="fe-i">${FIC.map(i=>`<option ${i===FE.icon?'selected':''}>${i}</option>`).join('')}</select>
+ <label>Who sees it</label><select id="fe-a">${aud.map(a=>`<option value="${esc(a)}" ${a===FE.audience?'selected':''}>${a==='all'?'Everyone':a==='teachers'?'Teachers only':'Students of '+esc(a)}</option>`).join('')}</select>
+ <label>Order (smaller shows first)</label><input id="fe-o" type="number" min="0" max="999" value="${FE.order}">
+ <label style="display:flex;gap:8px;align-items:center;color:var(--t)"><input type="checkbox" id="fe-e" ${FE.enabled?'checked':''} style="width:auto">Visible to students</label><button class="btn" style="margin-top:14px" onclick="fSave()">Save feature</button></div>`;fKind()}
+function fKind(){const l=$('fe-k').value==='link';$('fe-ln').classList.toggle('h',!l);$('fe-pg').classList.toggle('h',l)}
+async function fSave(){const kind=$('fe-k').value,url=$('fe-u').value.trim();if(!$('fe-t').value.trim())return alert('Give the feature a title.');
+ if(kind==='link'&&!/^https?:\/\//.test(url))return alert('A link must start with https://');if(kind==='page'&&!$('fe-c').value.trim())return alert('Write the page text.');
+ try{await api('/admin/feature/save',{id:FE.id,title:$('fe-t').value.trim(),kind,content:kind==='page'?$('fe-c').value:'',url:kind==='link'?url:'',icon:$('fe-i').value,audience:$('fe-a').value,order:+$('fe-o').value||0,enabled:$('fe-e').checked});alert('Saved');aFeatures()}catch(e){alert(e.message)}}
+async function fToggle(id){const f=FL.find(x=>x.id===id);if(!f)return;try{await api('/admin/feature/save',{id:f.id,title:f.title,kind:f.kind,content:f.content,url:f.url,icon:f.icon,audience:f.audience,order:f.order,enabled:f.enabled===false});aFeatures()}catch(e){alert(e.message)}}
+async function fDel(id){if(!confirm('Delete this feature?'))return;try{await api('/admin/feature/delete',{id});aFeatures()}catch(e){alert(e.message)}}
+
+/* ================= student progress (inside Results) ================= */
+async function aResults(){$('adm').innerHTML=`<div class="tabs"><button id="rs-q" class="on" onclick="rsGo('q')">Quiz results</button><button id="rs-p" onclick="rsGo('p')">Student progress</button></div><div id="rs"></div>`;rsGo('q')}
+function rsGo(k){$('rs-q').classList.toggle('on',k==='q');$('rs-p').classList.toggle('on',k==='p');k==='q'?aQuizRes():aProg('')}
+async function aProg(c){CL=CLIST(S.classes);if(!CL.length){$('rs').innerHTML='<p class="mut">No courses yet.</p>';return}if(!CL.includes(c))c=CL[0];
+ $('rs').innerHTML=`<div class="tabs" style="overflow-x:auto">${CL.map(x=>`<button class="${x===c?'on':''}" style="white-space:nowrap;flex:0 0 auto;padding:9px 14px" data-c="${esc(x)}" onclick="aProg(this.dataset.c)">${esc(x)}</button>`).join('')}</div><div class="sk"></div>`;
+ try{const j=await api('/teacher/students',{course:c});const head=$('rs').firstElementChild.outerHTML;
+  $('rs').innerHTML=head+`<div class="mut" style="margin-bottom:8px">${j.students.length} student(s) · ${j.total} lesson(s) in this course</div>`+(j.students.map(s=>`<div class="card"><div class="row"><b>${esc(s.name)}</b><span class="mut">${s.done}/${j.total} lessons${s.status!=='verified'?' · '+esc(s.status):''}</span></div><div style="height:6px;background:#8883;border-radius:6px;overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:${j.total?Math.round(s.done/j.total*100):0}%;background:var(--a)"></i></div></div>`).join('')||'<p class="mut">No students in this course yet.</p>')}
+ catch(e){$('rs').innerHTML+='<p class="mut">'+esc(e.message)+'</p>'}}
+</script><script>(function(){const M='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>',N='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2L6 6M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>',b=document.createElement('button');b.id='thm';b.setAttribute('aria-label','Switch between light and dark mode');
+const ap=t=>{document.body.classList.toggle('light',t==='light');b.innerHTML=t==='light'?M:N;try{localStorage.setItem('odw-theme2',t)}catch(e){}};
+b.onclick=()=>ap(document.body.classList.contains('light')?'dark':'light');document.body.appendChild(b);let s='light';try{s=localStorage.getItem('odw-theme2')||'light'}catch(e){}ap(s)})()</script>
+</body></html>
